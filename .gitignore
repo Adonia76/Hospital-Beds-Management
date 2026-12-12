@@ -1,0 +1,17 @@
+# Data mentah dan staging (berisi nama orang, jangan di-push ke GitHub)
+data/raw/*
+!data/raw/.gitkeep
+data/staging/*
+
+# Python / Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Editor & OS
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
