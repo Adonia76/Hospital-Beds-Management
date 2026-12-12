@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard BI — Manajemen Kapasitas & Operasional Rumah Sakit X</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+  <!-- Header Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">BI</div>
+        <div>
+          <h1>Hospital Beds &amp; Operations Analytics</h1>
+          <p class="subtitle">Rumah Sakit X &bull; Dashboard Interaktif D3.js v7 (Kelompok 3)</p>
+        </div>
+      </div>
+      <div class="header-meta">
+        <span id="data-source-badge" class="status-pill">Sumber: Dataset Terintegrasi</span>
+        <span id="active-filter-badge" class="status-pill">Filter: Semua Data (52 Minggu)</span>
+        <button id="btn-reset" class="btn-reset" title="Kembalikan semua filter &amp; cross-filter">
+          &#8634; Reset Filter
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Control & Global Filter Bar -->
+    <section class="filter-bar" aria-label="Filter Global Dashboard">
+      <div class="filter-group">
+        <label for="filter-service">Unit Layanan</label>
+        <select id="filter-service">
+          <option value="ALL">Semua Unit (4 Layanan)</option>
+          <option value="emergency">Emergency</option>
+          <option value="general_medicine">General Medicine</option>
+          <option value="surgery">Surgery</option>
+          <option value="ICU">ICU</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="filter-quarter">Kuartal</label>
+        <select id="filter-quarter">
+          <option value="ALL">Semua Kuartal (Q1–Q4)</option>
+          <option value="Q1">Q1 (Jan–Mar)</option>
+          <option value="Q2">Q2 (Apr–Jun)</option>
+          <option value="Q3">Q3 (Jul–Sep)</option>
+          <option value="Q4">Q4 (Okt–Des)</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="filter-month">Bulan</label>
+        <select id="filter-month">
+          <option value="ALL">Semua Bulan (1–12)</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="filter-event">Kondisi / Event</label>
+        <select id="filter-event">
+          <option value="ALL">Semua Kondisi</option>
+          <option value="none">Normal (None)</option>
+          <option value="flu">Wabah Flu (Flu)</option>
+          <option value="donation">Donasi / Bakti Sosial (Donation)</option>
+          <option value="strike">Mogok Kerja (Strike)</option>
+        </select>
+      </div>
+
+      <div class="filter-group week-range-info">
+        <label>Rentang Minggu (Brush)</label>
+        <div id="brush-range-display" class="range-box">Minggu 1 – 52</div>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs (3 Views) -->
+    <nav class="tab-nav" role="tablist" aria-label="Tampilan Dashboard">
+      <button class="tab-btn active" data-tab="executive" role="tab" aria-selected="true">
+        1. Executive Overview (Garis, Batang &amp; Pie)
+      </button>
+      <button class="tab-btn" data-tab="analytical" role="tab" aria-selected="false">
+        2. Analytical View (Kapasitas &amp; Demografi Pasien)
+      </button>
+      <button class="tab-btn" data-tab="diagnostic" role="tab" aria-selected="false">
+        3. Detail &amp; Diagnostic (SDM, Event &amp; Tabel)
+      </button>
+    </nav>
+
+    <!-- 6 KPI Cards Row -->
+    <section class="kpi-grid" id="kpi-cards" aria-label="Ringkasan 6 KPI Utama"></section>
+
+    <!-- TAB 1: EXECUTIVE OVERVIEW -->
+    <section id="tab-executive" class="tab-panel active">
+      <div class="grid-2-1">
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="insight-title">Tren Mingguan Permintaan, Penerimaan &amp; Penolakan Pasien (Line Chart)</h2>
+              <p class="card-desc">Seret pada area grafik untuk memilih rentang minggu (<em>brushing</em>)</p>
+            </div>
+            <div class="legend-inline">
+              <span><i class="dot" style="background:#3B6E9C"></i>Permintaan</span>
+              <span><i class="dot" style="background:#1E7B74"></i>Diterima</span>
+              <span><i class="dot" style="background:#C85A43"></i>Ditolak</span>
+            </div>
+          </div>
+          <div id="chart-weekly-trend" class="chart-box"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="insight-title">Proporsi Permintaan Pasien per Unit Layanan (Pie / Donut Chart)</h2>
+              <p class="card-desc">Distribusi pangsa permintaan pasien antar layanan (klik potongan pie untuk filter)</p>
+            </div>
+          </div>
+          <div id="chart-service-pie" class="chart-box"></div>
+        </article>
+      </div>
+
+      <div class="grid-1-1 mt-16">
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="insight-title">Perbandingan Fulfillment vs Refusal Rate per Unit (Grouped Bar Chart)</h2>
+              <p class="card-desc">Persentase pasien diterima vs ditolak per unit (klik batang untuk <em>cross-filter</em>)</p>
+            </div>
+            <div class="legend-inline">
+              <span><i class="dot" style="background:#1E7B74"></i>Fulfillment (%)</span>
+              <span><i class="dot" style="background:#C85A43"></i>Refusal (%)</span>
+            </div>
+          </div>
+          <div id="chart-service-rates" class="chart-box"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="insight-title">Rasio Permintaan terhadap Kapasitas Tempat Tidur (Horizontal Bar)</h2>
+              <p class="card-desc">Beban permintaan dibanding tempat tidur tersedia vs ambang target (&le; 1,83x)</p>
+            </div>
+          </div>
+          <div id="chart-capacity-bullet" class="chart-box"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 2: ANALYTICAL VIEW -->
+    <section id="tab-analytical" class="tab-panel">
+      <div class="grid-2-1">
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="insight-title">Perbandingan Bulanan Tempat Tidur vs Pasien Ditolak (Bar Chart)</h2>
+              <p class="card-desc">Selisih kapasitas tempat tidur tersedia dan jumlah penolakan pasien per bulan</p>
+            </div>
+            <div class="legend-inline">
+              <span><i class="dot" style="background:#3B6E9C"></i>Tempat Tidur</span>
+              <span><i class="dot" style="background:#C85A43"></i>Pasien Ditolak</span>
+            </div>
+          </div>
+          <div id="chart-monthly-deficit" class="chart-box"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="insight-title">Distribusi Pasien Rawat Inap per Kelompok Usia (Pie Chart)</h2>
+              <p class="card-desc">Proporsi pasien berdasarkan kategori usia (0-17, 18-39, 40-59, 60+)</p>
+            </div>
+          </div>
+          <div id="chart-age-pie" class="chart-box"></div>
+        </article>
+      </div>
+
+      <div class="grid-1-1 mt-16">
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="insight-title">Kepuasan Pasien per Layanan &amp; Kelompok Usia (Grouped Bar Chart)</h2>
+              <p class="card-desc">Rata-rata skor kepuasan pasien dan lama rawat inap (LOS) berdasarkan kelompok usia</p>
+            </div>
+            <div class="legend-inline">
+              <span><i class="dot" style="background:#5A8BB0"></i>0-17</span>
+              <span><i class="dot" style="background:#3B6E9C"></i>18-39</span>
+              <span><i class="dot" style="background:#1E7B74"></i>40-59</span>
+              <span><i class="dot" style="background:#B58129"></i>60+</span>
+            </div>
+          </div>
+          <div id="chart-patient-age" class="chart-box"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="insight-title">Kuadran Demand-to-Bed Ratio vs Kepuasan Pasien (Scatter Plot)</h2>
+              <p class="card-desc">Pemetaan tekanan kapasitas (sumbu-X) terhadap skor kepuasan (sumbu-Y) per kuartal</p>
+            </div>
+          </div>
+          <div id="chart-quadrant" class="chart-box"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 3: DETAIL & DIAGNOSTIC -->
+    <section id="tab-diagnostic" class="tab-panel">
+      <div class="grid-2-1">
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="insight-title">Heatmap Tingkat Kehadiran Staf (Unit &times; Peran per Bulan)</h2>
+              <p class="card-desc">Persentase kehadiran Doctor, Nurse, dan Nursing Assistant (klik sel untuk filter)</p>
+            </div>
+          </div>
+          <div id="chart-staff-heatmap" class="chart-box"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="insight-title">Dampak Kondisi Operasional (Event) terhadap Staff Morale (Lollipop)</h2>
+              <p class="card-desc">Rata-rata skor moral staf pada kondisi Normal, Donation, Flu, dan Strike</p>
+            </div>
+          </div>
+          <div id="chart-event-impact" class="chart-box"></div>
+        </article>
+      </div>
+
+      <article class="card mt-16">
+        <div class="card-header">
+          <div>
+            <h2 class="insight-title">Tabel Diagnostik Operasional Mingguan (Top 15 Penolakan Tertinggi)</h2>
+            <p class="card-desc">Rincian mingguan kapasitas tempat tidur, permintaan, penolakan, dan moral staf</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="diagnostic-table">
+            <thead>
+              <tr>
+                <th>Minggu</th>
+                <th>Bulan</th>
+                <th>Unit Layanan</th>
+                <th>Event</th>
+                <th>Tempat Tidur</th>
+                <th>Permintaan</th>
+                <th>Diterima</th>
+                <th>Ditolak</th>
+                <th>Refusal Rate</th>
+                <th>Demand/Bed</th>
+                <th>Staff Morale</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Tugas Besar Business Intelligence &bull; Kelompok 3 &bull; Sumber Data: Hospital Beds Management (Star Schema)</p>
+  </footer>
+
+  <!-- Floating Tooltip -->
+  <div id="tooltip" class="tooltip" role="tooltip" aria-hidden="true"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
