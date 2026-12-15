@@ -1,0 +1,6 @@
+check,matched,total,note,match_rate_pct
+patients.service -> services_weekly.service,1000,1000,Terhubung,100.0
+"patients (week, service) -> services_weekly",1000,1000,Terhubung,100.0
+"staff_schedule (week, service) -> services_weekly",6552,6552,Terhubung,100.0
+staff_schedule.staff_id -> staff.staff_id,0,6552,Gagal: ID tidak seragam; dim_staff dari jadwal,0.0
+staff_schedule nama+role+service -> staff,33,126,Sebagian: hanya informasi,26.19

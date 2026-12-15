@@ -1,0 +1,11 @@
+kpi_id,kpi_name,jenis,value,unit,target_tugas1
+KPI_1,Admission fulfillment rate,hasil,43.36,%,51.28
+KPI_2,Patient refusal rate,hasil,56.64,%,48.72
+KPI_3,Average patient satisfaction,hasil,79.6,skor,80.37
+KPI_4,Staff attendance rate (semua minggu),pendorong,59.98,%,67.26
+KPI_5,Average staff morale,pendorong,72.57,skor,74.06
+KPI_6,Demand-to-bed capacity ratio,pendorong,2.14,x,1.83
+REF_KPI_4_RECORDED,Staff attendance rate (tanpa minggu bernilai 0),referensi,89.12,%,
+REF_TOTAL_REQUEST,Total patients_request,referensi,13493.0,pasien,
+REF_TOTAL_ADMITTED,Total patients_admitted,referensi,5851.0,pasien,
+REF_TOTAL_REFUSED,Total patients_refused,referensi,7642.0,pasien,
