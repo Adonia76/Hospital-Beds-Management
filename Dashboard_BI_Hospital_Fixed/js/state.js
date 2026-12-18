@@ -34,26 +34,26 @@
     nursing_assistant: "Nursing Asst."
   };
 
-  // Palet Editorial Clinical BI (lepas dari biru default AI)
+  // Palet Power BI Modern Corporate (Restrained & Anti-Slop)
   const PALETTE = {
-    focus:   "#0F4C81", // Clinical Navy (fokus utama)
-    neutral: "#CBD5E1", // Abu-abu batu pembanding
-    slate:   "#64748B", // Teks / label axis
-    sky:     "#0F766E", // Teal klinis (positif / pemenuhan)
-    emerald: "#0F766E",
-    amber:   "#B45309", // Ochre peringatan
-    alert:   "#C2410C", // Terracotta risiko / penolakan / strike
+    focus:   "#0078D4", // Power BI Primary Blue
+    neutral: "#CBD5E1", // Netral pembanding
+    slate:   "#605E5C", // Teks / label axis Fluent
+    sky:     "#008272", // Power BI Clinical Teal
+    emerald: "#008272",
+    amber:   "#CA5010", // Power BI Amber
+    alert:   "#D64550", // Power BI Muted Coral Risk
     ages: {
       "0-17":  "#CBD5E1",
       "18-39": "#94A3B8",
-      "40-59": "#0F766E",
-      "60+":   "#0F4C81"
+      "40-59": "#008272",
+      "60+":   "#0078D4"
     },
     events: {
       none:     "#94A3B8",
-      donation: "#0F766E",
-      flu:      "#B45309",
-      strike:   "#C2410C"
+      donation: "#008272",
+      flu:      "#CA5010",
+      strike:   "#D64550"
     }
   };
 

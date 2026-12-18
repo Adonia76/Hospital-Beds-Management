@@ -66,6 +66,9 @@
 
   function syncInputsFromState() {
     d3.select("#filter-service").property("value", state.service);
+    d3.selectAll("#tile-slicer-service .tile-opt").classed("active", function () {
+      return this.dataset.service === state.service;
+    });
     d3.select("#filter-quarter").property("value", state.quarter);
     d3.select("#filter-month").property("value", state.month);
     d3.select("#filter-event").property("value", state.event);
@@ -94,6 +97,7 @@
     const kpi = app.computeKPIs(filtered);
 
     renderFilterChips();
+    syncInputsFromState();
     app.renderKPICards(kpi, switchTab);
     app.renderRecommendations(filtered, kpi);
     renderActiveTabCharts();
@@ -117,7 +121,12 @@
       switchTab(this.dataset.tab);
     });
 
-    // Global filters
+    // Global filters & Power BI Tile Slicer
+    d3.selectAll("#tile-slicer-service .tile-opt").on("click", function () {
+      const svc = this.dataset.service;
+      state.service = state.service === svc && svc !== "ALL" ? "ALL" : svc;
+      renderAll();
+    });
     d3.select("#filter-service").on("change", function () {
       state.service = this.value;
       renderAll();

@@ -59,7 +59,7 @@
     const flatBars = [];
     monthly.forEach((d) => {
       flatBars.push({ ...d, type: "beds", val: d.beds, color: "#CBD5E1" });
-      flatBars.push({ ...d, type: "refused", val: d.refused, color: "#C2410C" });
+      flatBars.push({ ...d, type: "refused", val: d.refused, color: "#D64550" });
     });
 
     const bars = g
@@ -112,7 +112,7 @@
         .attr("text-anchor", isRightSide ? "end" : "start")
         .style("font-size", "10.5px")
         .style("font-weight", "600")
-        .style("fill", "#C2410C")
+        .style("fill", "#D64550")
         .text(`Puncak ${worst.monthName}: ${fmtInt(worst.refused)} ditolak`);
     }
 

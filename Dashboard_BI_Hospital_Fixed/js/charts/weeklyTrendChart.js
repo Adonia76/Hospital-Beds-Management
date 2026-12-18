@@ -8,31 +8,31 @@
     volume: {
       yFormat: (d) => app.fmtCompact(d),
       series: [
-        { key: "request",  label: "Permintaan", color: "#0F4C81" },
-        { key: "refused",  label: "Ditolak",    color: "#C2410C" },
-        { key: "admitted", label: "Diterima",   color: "#0F766E" }
+        { key: "request",  label: "Permintaan", color: "#0078D4" },
+        { key: "refused",  label: "Ditolak",    color: "#D64550" },
+        { key: "admitted", label: "Diterima",   color: "#008272" }
       ]
     },
     rates: {
       yDomain: [0, 100],
       yFormat: (d) => `${d}%`,
       series: [
-        { key: "fulfillmentRate", label: "Pemenuhan", color: "#0F766E" },
-        { key: "refusalRate",     label: "Penolakan", color: "#C2410C" }
+        { key: "fulfillmentRate", label: "Pemenuhan", color: "#008272" },
+        { key: "refusalRate",     label: "Penolakan", color: "#D64550" }
       ]
     },
     quality: {
       yDomain: [40, 100],
       yFormat: (d) => String(d),
       series: [
-        { key: "satisfaction", label: "Kepuasan", color: "#0F4C81" },
-        { key: "morale",       label: "Moral",    color: "#0F766E" }
+        { key: "satisfaction", label: "Kepuasan", color: "#0078D4" },
+        { key: "morale",       label: "Moral",    color: "#008272" }
       ]
     },
     ratio: {
       yFormat: (d) => `${app.fmtDec(d, 1)}x`,
       series: [
-        { key: "demandBed", label: "Demand/Bed", color: "#0F4C81" }
+        { key: "demandBed", label: "Demand/Bed", color: "#0078D4" }
       ]
     }
   };
@@ -196,7 +196,7 @@
         .attr("cx", pkX)
         .attr("cy", pkY)
         .attr("r", 4)
-        .attr("fill", "#C2410C")
+        .attr("fill", "#D64550")
         .attr("stroke", "#FFFFFF")
         .attr("stroke-width", 1.5);
 

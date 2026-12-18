@@ -91,7 +91,7 @@
       .attr("y", y(tgtSat))
       .attr("width", Math.max(0, innerW - x(tgtRatio)))
       .attr("height", Math.max(0, innerH - y(tgtSat)))
-      .attr("fill", "#FFF7ED")
+      .attr("fill", "#FDE7E9")
       .attr("opacity", 0.75);
 
     g.append("text")
@@ -100,7 +100,7 @@
       .attr("text-anchor", "end")
       .style("font-size", "10.5px")
       .style("font-weight", "600")
-      .style("fill", "#C2410C")
+      .style("fill", "#D64550")
       .text("Zona Kritis: Beban Tinggi & Kepuasan Rendah");
 
     // Threshold crosshairs
@@ -117,9 +117,9 @@
       .attr("r", (d) => (d.ratio > tgtRatio ? 6.5 : 5))
       .attr("fill", (d) =>
         d.ratio > tgtRatio && d.sat < tgtSat
-          ? "#C2410C"
+          ? "#D64550"
           : d.ratio > tgtRatio
-          ? "#0F4C81"
+          ? "#0078D4"
           : "#94A3B8"
       )
       .attr("stroke", "#FFFFFF")

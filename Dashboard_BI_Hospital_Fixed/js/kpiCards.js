@@ -1,5 +1,5 @@
 /* ==========================================================================
-   kpiCards.js — Strip 6 KPI Tipografis Bersih (Tanpa Bar & Pill Berlebihan)
+   kpiCards.js — Power BI "New Card Visual" (Left Accent Bar + Reference Label)
    ========================================================================== */
 (function (app) {
   "use strict";
@@ -78,14 +78,14 @@
       const isNear = !ok && ((c.target.dir === "up" && gap <= 2) || (c.target.dir === "down" && gap <= 0.35));
       const cls = ok ? "is-ok" : isNear ? "is-warn" : "is-critical";
 
-      const cell = container.append("div").attr("class", `kpi-cell ${cls}`);
-      cell
+      const card = container.append("article").attr("class", `pbi-kpi-card ${cls}`);
+      card
         .on("mouseover", (event) => {
           showTooltip(
             event,
             `<div class="tt-head">${c.title}</div>
              <div>${c.tip}</div>
-             <div class="tt-note">Klik untuk membuka halaman terkait.</div>`
+             <div class="tt-note">Klik kartu untuk membuka halaman terkait.</div>`
           );
         })
         .on("mousemove", moveTooltip)
@@ -94,14 +94,14 @@
           if (typeof onTabSwitch === "function") onTabSwitch(c.targetTab);
         });
 
-      cell.append("div").attr("class", "kpi-label").text(c.title);
-      cell.append("div").attr("class", "kpi-number").text(c.valueText);
+      card.append("div").attr("class", "kpi-callout-label").text(c.title);
+      card.append("div").attr("class", "kpi-callout-val").text(c.valueText);
 
-      const trow = cell.append("div").attr("class", "kpi-target-row");
-      trow.append("span").text(`Target ${c.target.label}`);
-      trow.append("span").attr("class", `kpi-diff ${ok ? "good" : "bad"}`).text(c.diffText);
+      const ref = card.append("div").attr("class", "kpi-ref-divider");
+      ref.append("span").text(`Target ${c.target.label}`);
+      ref.append("span").attr("class", `kpi-diff ${ok ? "good" : "bad"}`).text(c.diffText);
 
-      cell.append("div").attr("class", "kpi-context").text(c.context);
+      card.append("div").attr("class", "kpi-sub-note").text(c.context);
     });
   };
 })(window.BIApp);

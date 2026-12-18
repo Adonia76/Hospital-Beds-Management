@@ -3,136 +3,151 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rumah Sakit X — Analisis Kapasitas &amp; Operasional Rawat Inap</title>
+  <title>Power BI Style Report — Operasional Rumah Sakit X (D3.js v7)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <script src="js/vendor/d3.v7.min.js"></script>
 </head>
 <body>
-  <div class="app-layout">
-    <!-- SIDEBAR NAVIGASI & FILTER (BERSIH, TIDAK MENUMPUK DI ATAS) -->
-    <aside class="sidebar" aria-label="Navigasi dan Filter">
-      <div class="sb-brand">
-        <div class="sb-kicker">Business Intelligence &bull; Kel. 3</div>
-        <h1 class="sb-title">Rumah Sakit X</h1>
-        <p class="sb-sub">Pemantauan Kapasitas Tempat Tidur, Kepuasan Pasien &amp; SDM (2025)</p>
+  <!-- POWER BI SERVICE TOP BAR + PAGE NAVIGATOR -->
+  <header class="pbi-topbar">
+    <div class="pbi-topbar-left">
+      <div class="pbi-logo" aria-hidden="true">
+        <span class="bar b1"></span>
+        <span class="bar b2"></span>
+        <span class="bar b3"></span>
+      </div>
+      <div>
+        <div class="pbi-title-row">
+          <h1>Operasional &amp; Kapasitas Tempat Tidur Rumah Sakit X</h1>
+          <span id="data-source-badge" class="pbi-sync-pill">Tersinkron (52 Minggu)</span>
+        </div>
+        <p class="pbi-subtitle">Dashboard Business Intelligence Berbasis D3.js v7 &bull; Kelompok 3 Kelas B ITK</p>
+      </div>
+    </div>
+
+    <nav class="pbi-page-nav" role="tablist" aria-label="Halaman Laporan Power BI">
+      <button class="tab-btn active" data-tab="executive" role="tab" aria-selected="true">
+        Halaman 1: Ringkasan &amp; Kapasitas
+      </button>
+      <button class="tab-btn" data-tab="analytical" role="tab" aria-selected="false">
+        Halaman 2: Kepuasan &amp; Demografi
+      </button>
+      <button class="tab-btn" data-tab="diagnostic" role="tab" aria-selected="false">
+        Halaman 3: SDM, Event &amp; Kualitas Data
+      </button>
+    </nav>
+  </header>
+
+  <div class="pbi-shell">
+    <!-- POWER BI LEFT SLICER PANE -->
+    <aside class="pbi-slicer-pane" aria-label="Panel Slicer Power BI">
+      <div class="slicer-pane-head">
+        <span class="slicer-pane-title">Slicers</span>
+        <button id="btn-reset" class="btn-clear-slicers" type="button" title="Clear all selections">
+          &#9003; Clear all
+        </button>
       </div>
 
-      <nav class="sb-nav" role="tablist" aria-label="Halaman Dashboard">
-        <button class="tab-btn active" data-tab="executive" role="tab" aria-selected="true">
-          <span class="tab-idx">01</span>
-          <span>Ringkasan &amp; Kapasitas</span>
-        </button>
-        <button class="tab-btn" data-tab="analytical" role="tab" aria-selected="false">
-          <span class="tab-idx">02</span>
-          <span>Kepuasan &amp; Demografi</span>
-        </button>
-        <button class="tab-btn" data-tab="diagnostic" role="tab" aria-selected="false">
-          <span class="tab-idx">03</span>
-          <span>SDM, Event &amp; Kualitas Data</span>
-        </button>
-      </nav>
-
-      <div class="sb-section">
-        <div class="sb-section-head">
-          <span>Filter Analisis</span>
-          <button id="btn-reset" class="btn-link" type="button">Reset</button>
+      <!-- Tile Slicer (Khas Power BI Modern) -->
+      <div class="slicer-card">
+        <div class="slicer-label">Unit Layanan</div>
+        <div id="tile-slicer-service" class="tile-slicer-list" role="group" aria-label="Slicer Unit Layanan">
+          <button type="button" class="tile-opt active" data-service="ALL">Semua Unit (4)</button>
+          <button type="button" class="tile-opt" data-service="emergency">Emergency</button>
+          <button type="button" class="tile-opt" data-service="general_medicine">General Medicine</button>
+          <button type="button" class="tile-opt" data-service="surgery">Surgery</button>
+          <button type="button" class="tile-opt" data-service="ICU">ICU</button>
         </div>
+        <!-- Hidden select synced for compatibility -->
+        <select id="filter-service" class="sr-only" aria-hidden="true" tabindex="-1">
+          <option value="ALL">ALL</option>
+          <option value="emergency">emergency</option>
+          <option value="general_medicine">general_medicine</option>
+          <option value="surgery">surgery</option>
+          <option value="ICU">ICU</option>
+        </select>
+      </div>
 
-        <div class="sb-field">
-          <label for="filter-service">Unit Layanan</label>
-          <select id="filter-service">
-            <option value="ALL">Semua Unit (4)</option>
-            <option value="emergency">Emergency</option>
-            <option value="general_medicine">General Medicine</option>
-            <option value="surgery">Surgery</option>
-            <option value="ICU">ICU</option>
-          </select>
-        </div>
+      <div class="slicer-card">
+        <label class="slicer-label" for="filter-quarter">Kuartal</label>
+        <select id="filter-quarter" class="pbi-select">
+          <option value="ALL">Semua Kuartal (Q1–Q4)</option>
+          <option value="Q1">Q1 (Jan–Mar)</option>
+          <option value="Q2">Q2 (Apr–Jun)</option>
+          <option value="Q3">Q3 (Jul–Sep)</option>
+          <option value="Q4">Q4 (Okt–Des)</option>
+        </select>
+      </div>
 
-        <div class="sb-field">
-          <label for="filter-quarter">Kuartal</label>
-          <select id="filter-quarter">
-            <option value="ALL">Semua Kuartal (Q1–Q4)</option>
-            <option value="Q1">Q1 (Jan–Mar)</option>
-            <option value="Q2">Q2 (Apr–Jun)</option>
-            <option value="Q3">Q3 (Jul–Sep)</option>
-            <option value="Q4">Q4 (Okt–Des)</option>
-          </select>
-        </div>
+      <div class="slicer-card">
+        <label class="slicer-label" for="filter-month">Bulan Kalender</label>
+        <select id="filter-month" class="pbi-select">
+          <option value="ALL">Semua Bulan (1–12)</option>
+        </select>
+      </div>
 
-        <div class="sb-field">
-          <label for="filter-month">Bulan Kalender</label>
-          <select id="filter-month">
-            <option value="ALL">Semua Bulan (1–12)</option>
-          </select>
-        </div>
+      <div class="slicer-card">
+        <label class="slicer-label" for="filter-event">Kondisi / Event</label>
+        <select id="filter-event" class="pbi-select">
+          <option value="ALL">Semua Kondisi</option>
+          <option value="none">Normal (None)</option>
+          <option value="flu">Wabah Flu (Flu)</option>
+          <option value="donation">Donasi Fasilitas (Donation)</option>
+          <option value="strike">Mogok Kerja (Strike)</option>
+        </select>
+      </div>
 
-        <div class="sb-field">
-          <label for="filter-event">Kondisi Operasional</label>
-          <select id="filter-event">
-            <option value="ALL">Semua Kondisi</option>
-            <option value="none">Normal (Tanpa Event)</option>
-            <option value="flu">Wabah Flu</option>
-            <option value="donation">Donasi Fasilitas</option>
-            <option value="strike">Mogok Kerja (Strike)</option>
-          </select>
-        </div>
+      <div class="slicer-card">
+        <label class="slicer-label" for="filter-age">Kelompok Usia Pasien</label>
+        <select id="filter-age" class="pbi-select">
+          <option value="ALL">Semua Usia (4 Kelompok)</option>
+          <option value="0-17">0–17 Tahun</option>
+          <option value="18-39">18–39 Tahun</option>
+          <option value="40-59">40–59 Tahun</option>
+          <option value="60+">60+ Tahun</option>
+        </select>
+      </div>
 
-        <div class="sb-field">
-          <label for="filter-age">Kelompok Usia Pasien</label>
-          <select id="filter-age">
-            <option value="ALL">Semua Usia</option>
-            <option value="0-17">0–17 Tahun</option>
-            <option value="18-39">18–39 Tahun</option>
-            <option value="40-59">40–59 Tahun</option>
-            <option value="60+">60+ Tahun</option>
-          </select>
-        </div>
+      <div class="slicer-card">
+        <div class="slicer-label">Rentang Minggu (Brush)</div>
+        <div id="brush-range-display" class="pbi-range-chip">Minggu 1 – 52</div>
+      </div>
 
-        <div class="sb-field">
-          <label>Rentang Minggu (Brush)</label>
-          <div id="brush-range-display" class="sb-mono-box">Minggu 1 – 52</div>
-        </div>
-
-        <label class="sb-check" title="Pada data mentah, 17 minggu kelipatan 3 tercatat 0% hadir">
+      <div class="slicer-card">
+        <label class="pbi-dq-check" title="Abaikan 17 minggu kelipatan 3 yang tercatat 0%">
           <input type="checkbox" id="toggle-recorded-only" />
-          <span>Hanya 35 minggu presensi tercatat (abaikan 17 mgg 0%)</span>
+          <span>Hanya 35 minggu tercatat (abaikan 17 mgg 0%)</span>
         </label>
-      </div>
-
-      <div class="sb-footer">
-        <div id="data-source-badge" class="sb-status">Sumber: data.js (52 mgg)</div>
-        <div class="sb-source">Dataset: Kaggle <em>Hospital Beds Management</em></div>
       </div>
     </aside>
 
-    <!-- KANVAS UTAMA (FULL WIDTH TANPA RUANG KOSONG) -->
-    <div class="workspace">
-      <!-- BRIEFING BAR RINGKAS + CHIP FILTER -->
-      <header class="ws-header">
-        <div>
-          <h2 id="ws-page-title" class="ws-title">Ringkasan Eksekutif &amp; Evaluasi Kapasitas</h2>
+    <!-- POWER BI REPORT CANVAS -->
+    <main class="pbi-canvas">
+      <!-- Active Filter Banner + Priority Recommendation Bar -->
+      <div class="pbi-context-bar">
+        <div class="pbi-context-left">
+          <h2 id="ws-page-title" class="pbi-page-heading">Ringkasan Eksekutif &amp; Evaluasi Kapasitas</h2>
           <div id="active-filter-chips" class="filter-chips" aria-live="polite"></div>
         </div>
-        <div id="recommendation-strip" class="briefing-note" aria-label="Catatan Masalah dan Rekomendasi"></div>
-      </header>
+        <div id="recommendation-strip" class="pbi-insight-callout" aria-label="Rekomendasi Keputusan"></div>
+      </div>
 
-      <!-- 6 KPI METRICS STRIP (TIPOGRAFI BERSIH TANPA BAR/PILL RAMAI) -->
-      <section class="kpi-strip" id="kpi-cards" aria-label="Enam Indikator Kinerja Utama"></section>
+      <!-- POWER BI "NEW CARD VISUAL" 6 KPI STRIP -->
+      <section class="pbi-kpi-grid" id="kpi-cards" aria-label="Ringkasan 6 KPI Utama"></section>
 
-      <!-- TAB 1: RINGKASAN & KAPASITAS -->
+      <!-- PAGE 1: RINGKASAN & KAPASITAS -->
       <section id="tab-executive" class="tab-panel active" role="tabpanel">
         <div class="grid-2-1">
-          <article class="panel">
-            <div class="panel-head">
+          <article class="pbi-visual">
+            <div class="visual-head">
               <div>
                 <h3 id="title-weekly-trend" class="insight-title">Tren Mingguan Permintaan &amp; Penolakan Pasien</h3>
-                <p class="panel-sub">Seret pada area grafik untuk memilih rentang minggu (<em>brushing</em>).</p>
+                <p class="visual-sub">Seret pada grafik untuk <em>brushing</em> rentang minggu &bull; Klik metrik untuk mengganti tampilan</p>
               </div>
-              <div class="panel-controls">
+              <div class="visual-actions">
                 <div class="segmented" id="trend-metric-switcher">
                   <button type="button" class="seg-btn active" data-metric="volume">Volume</button>
                   <button type="button" class="seg-btn" data-metric="rates">Rasio %</button>
@@ -147,34 +162,34 @@
             </div>
             <div id="legend-weekly-trend" class="legend-inline"></div>
             <div id="chart-weekly-trend" class="chart-box"></div>
-            <p class="panel-takeaway">
-              <strong>Tindak lanjut:</strong> Siapkan protokol lonjakan Q1 (Jan–Mar) dan Desember dengan mengaktifkan kapasitas cadangan terutama saat gelombang flu.
-            </p>
+            <div class="visual-foot">
+              <strong>Rekomendasi:</strong> Siapkan kapasitas cadangan pada periode puncak Q1 (Jan–Mar) dan Desember terutama saat gelombang flu.
+            </div>
           </article>
 
-          <article class="panel">
-            <div class="panel-head">
+          <article class="pbi-visual">
+            <div class="visual-head">
               <div>
                 <h3 id="title-service-share" class="insight-title">Pangsa Permintaan Pasien per Unit</h3>
-                <p class="panel-sub">Klik batang unit untuk memfokuskan seluruh dashboard.</p>
+                <p class="visual-sub">Klik batang untuk <em>cross-highlight</em> dan memfilter visual lain</p>
               </div>
             </div>
             <div id="chart-service-share" class="chart-box"></div>
-            <p class="panel-takeaway">
-              <strong>Temuan kapasitas:</strong> Hampir separuh permintaan masuk melalui Emergency (6.193), jauh melampaui alokasi tempat tidurnya.
-            </p>
+            <div class="visual-foot">
+              <strong>Temuan Kapasitas:</strong> Hampir separuh permintaan (45,9%) bertumpu di Emergency dengan kapasitas bed terbatas.
+            </div>
           </article>
         </div>
 
-        <div class="grid-1-1 mt-16">
-          <article class="panel">
-            <div class="panel-head">
+        <div class="grid-1-1 mt-14">
+          <article class="pbi-visual">
+            <div class="visual-head">
               <div>
                 <h3 id="title-service-rates" class="insight-title">Tingkat Pemenuhan vs Penolakan Pasien per Unit</h3>
-                <p class="panel-sub">Garis putus-putus menandai target minimal pemenuhan admisi (51,28%).</p>
+                <p class="visual-sub">Bandingkan rasio diterima terhadap target minimal pemenuhan (51,28%)</p>
               </div>
               <div class="legend-inline">
-                <span><i class="dot" style="background:#0F766E"></i>Pemenuhan (%)</span>
+                <span><i class="dot" style="background:#008272"></i>Pemenuhan (%)</span>
                 <span><i class="dot" style="background:#CBD5E1"></i>Penolakan (%)</span>
                 <span><i class="dash-sample"></i>Target 51,28%</span>
               </div>
@@ -182,11 +197,11 @@
             <div id="chart-service-rates" class="chart-box"></div>
           </article>
 
-          <article class="panel">
-            <div class="panel-head">
+          <article class="pbi-visual">
+            <div class="visual-head">
               <div>
-                <h3 id="title-capacity-bullet" class="insight-title">Rasio Permintaan terhadap Kapasitas Tempat Tidur</h3>
-                <p class="panel-sub">Perbandingan beban permintaan vs kapasitas bed tersedia (ambang batas &le; 1,83x).</p>
+                <h3 id="title-capacity-bullet" class="insight-title">Tekanan Permintaan terhadap Kapasitas Tempat Tidur</h3>
+                <p class="visual-sub">Rasio permintaan dibanding bed tersedia terhadap ambang batas (&le; 1,83x)</p>
               </div>
             </div>
             <div id="chart-capacity-bullet" class="chart-box"></div>
@@ -194,40 +209,40 @@
         </div>
       </section>
 
-      <!-- TAB 2: KEPUASAN & DEMOGRAFI -->
+      <!-- PAGE 2: KEPUASAN & DEMOGRAFI -->
       <section id="tab-analytical" class="tab-panel" role="tabpanel">
         <div class="grid-2-1">
-          <article class="panel">
-            <div class="panel-head">
+          <article class="pbi-visual">
+            <div class="visual-head">
               <div>
-                <h3 id="title-monthly-gap" class="insight-title">Selisih Kapasitas Tempat Tidur vs Penolakan Bulanan</h3>
-                <p class="panel-sub">Klik batang bulan untuk melihat kondisi operasional pada bulan tersebut.</p>
+                <h3 id="title-monthly-gap" class="insight-title">Kapasitas Tempat Tidur vs Pasien Ditolak Bulanan</h3>
+                <p class="visual-sub">Klik batang bulan untuk menyaring seluruh halaman ke bulan tersebut</p>
               </div>
               <div class="legend-inline">
                 <span><i class="dot" style="background:#CBD5E1"></i>Tempat Tidur</span>
-                <span><i class="dot" style="background:#C2410C"></i>Pasien Ditolak</span>
+                <span><i class="dot" style="background:#D64550"></i>Pasien Ditolak</span>
               </div>
             </div>
             <div id="chart-monthly-gap" class="chart-box"></div>
           </article>
 
-          <article class="panel">
-            <div class="panel-head">
+          <article class="pbi-visual">
+            <div class="visual-head">
               <div>
-                <h3 id="title-age-pie" class="insight-title">Proporsi Pasien Rawat Inap per Kelompok Usia</h3>
-                <p class="panel-sub">Sampel 1.000 pasien rawat inap (klik segmen untuk memfilter usia).</p>
+                <h3 id="title-age-pie" class="insight-title">Komposisi Pasien Rawat Inap Menurut Usia</h3>
+                <p class="visual-sub">Sampel 1.000 pasien (klik segmen untuk menyaring kelompok usia)</p>
               </div>
             </div>
             <div id="chart-age-pie" class="chart-box"></div>
           </article>
         </div>
 
-        <div class="grid-1-1 mt-16">
-          <article class="panel">
-            <div class="panel-head">
+        <div class="grid-1-1 mt-14">
+          <article class="pbi-visual">
+            <div class="visual-head">
               <div>
                 <h3 id="title-patient-age" class="insight-title">Kepuasan Pasien &amp; Lama Rawat per Unit dan Usia</h3>
-                <p class="panel-sub">Menyoroti segmen dengan skor kepuasan terendah di bawah target 80,37.</p>
+                <p class="visual-sub">Evaluasi segmen dengan skor di bawah target 80,37 atau beralih ke lama rawat (LOS)</p>
               </div>
               <div class="segmented" id="patient-metric-switcher">
                 <button type="button" class="seg-btn active" data-pmetric="satisfaction">Kepuasan</button>
@@ -237,21 +252,21 @@
             <div class="legend-inline" style="margin-bottom:6px;">
               <span><i class="dot" style="background:#CBD5E1"></i>0–17 th</span>
               <span><i class="dot" style="background:#94A3B8"></i>18–39 th</span>
-              <span><i class="dot" style="background:#0F766E"></i>40–59 th</span>
-              <span><i class="dot" style="background:#0F4C81"></i>60+ th</span>
+              <span><i class="dot" style="background:#008272"></i>40–59 th</span>
+              <span><i class="dot" style="background:#0078D4"></i>60+ th</span>
               <span><i class="dash-sample"></i>Target 80,37</span>
             </div>
             <div id="chart-patient-age" class="chart-box"></div>
-            <p class="panel-takeaway">
-              <strong>Tindak lanjut:</strong> Pasien usia 60+ mencatat kepuasan terendah (78,58), terutama di General Medicine (77,43). Perlu alur pendampingan lansia khusus.
-            </p>
+            <div class="visual-foot">
+              <strong>Rekomendasi:</strong> Kelompok usia 60+ mencatat kepuasan terendah (78,58), khususnya di General Medicine (77,43). Prioritaskan pendampingan pasien lansia.
+            </div>
           </article>
 
-          <article class="panel">
-            <div class="panel-head">
+          <article class="pbi-visual">
+            <div class="visual-head">
               <div>
                 <h3 id="title-quadrant" class="insight-title">Kuadran Beban Kapasitas vs Kepuasan Pasien per Kuartal</h3>
-                <p class="panel-sub">Titik di kuadran kanan bawah memerlukan penyesuaian kapasitas dan mutu layanan bersamaan.</p>
+                <p class="visual-sub">Zona kanan bawah menunjukkan tekanan kapasitas berlebih dan kepuasan di bawah target</p>
               </div>
             </div>
             <div id="chart-quadrant" class="chart-box"></div>
@@ -259,14 +274,14 @@
         </div>
       </section>
 
-      <!-- TAB 3: SDM, EVENT & KUALITAS DATA -->
+      <!-- PAGE 3: SDM, EVENT & KUALITAS DATA -->
       <section id="tab-diagnostic" class="tab-panel" role="tabpanel">
         <div class="grid-2-1">
-          <article class="panel">
-            <div class="panel-head">
+          <article class="pbi-visual">
+            <div class="visual-head">
               <div>
-                <h3 id="title-staff-heatmap" class="insight-title">Pola Kehadiran Staf Berdasarkan Unit, Peran, dan Bulan</h3>
-                <p class="panel-sub">Gunakan sakelar 35 minggu di sidebar kiri untuk melihat tingkat kehadiran bersih tanpa minggu 0%.</p>
+                <h3 id="title-staff-heatmap" class="insight-title">Matriks Kehadiran Staf (Unit &times; Peran &times; Bulan)</h3>
+                <p class="visual-sub">Gunakan sakelar 35 minggu di Slicer kiri untuk memfilter keluar 17 minggu bernilai 0%</p>
               </div>
               <div class="segmented" id="role-switcher">
                 <button type="button" class="seg-btn active" data-role="ALL">Semua</button>
@@ -278,27 +293,27 @@
             <div id="chart-staff-heatmap" class="chart-box"></div>
           </article>
 
-          <article class="panel">
-            <div class="panel-head">
+          <article class="pbi-visual">
+            <div class="visual-head">
               <div>
-                <h3 id="title-event-impact" class="insight-title">Pengaruh Event Operasional terhadap Moral Staf</h3>
-                <p class="panel-sub">Klik titik kondisi untuk memfilter seluruh laporan ke kejadian tersebut.</p>
+                <h3 id="title-event-impact" class="insight-title">Dampak Kondisi Operasional terhadap Moral Staf</h3>
+                <p class="visual-sub">Klik titik kejadian untuk menyaring seluruh halaman laporan</p>
               </div>
             </div>
             <div id="chart-event-impact" class="chart-box"></div>
-            <p class="panel-takeaway">
-              <strong>Tindak lanjut:</strong> Mogok kerja (<em>strike</em>) menjatuhkan moral staf hampir 20 poin. Perlu pencegahan kelelahan shift di unit bertekanan tinggi.
-            </p>
+            <div class="visual-foot">
+              <strong>Rekomendasi:</strong> Kejadian mogok kerja (<em>strike</em>) menjatuhkan moral ke 53,7. Perlu rotasi beban kerja dan mediasi shift di unit padat.
+            </div>
           </article>
         </div>
 
-        <section id="dq-audit-panel" class="panel mt-16" aria-label="Audit Kualitas Data dan Integrasi"></section>
+        <section id="dq-audit-panel" class="pbi-visual mt-14" aria-label="Audit Kualitas Data dan Integrasi"></section>
 
-        <article class="panel mt-16">
-          <div class="panel-head">
+        <article class="pbi-visual mt-14">
+          <div class="visual-head">
             <div>
-              <h3 class="insight-title">Catatan Operasional Mingguan (Klik Baris untuk Rincian SDM &amp; Pasien)</h3>
-              <p class="panel-sub">Urutkan kolom untuk mengidentifikasi minggu dengan penolakan paling ekstrem.</p>
+              <h3 class="insight-title">Tabel Diagnostik Operasional Mingguan (Klik Baris untuk Drill-Through)</h3>
+              <p class="visual-sub">Rincian kapasitas, penolakan, moral staf, serta rekomendasi status per unit-minggu</p>
             </div>
             <div class="table-controls">
               <input type="search" id="table-search" placeholder="Cari W5, Emergency, Flu..." aria-label="Pencarian tabel" />
@@ -333,13 +348,13 @@
           <p id="table-meta-info" class="table-meta"></p>
         </article>
       </section>
-    </div>
+    </main>
   </div>
 
-  <!-- FLOATING TOOLTIP -->
+  <!-- POWER BI FLOATING TOOLTIP -->
   <div id="tooltip" class="tooltip" role="tooltip" aria-hidden="true"></div>
 
-  <!-- MODAL DRILL-DOWN -->
+  <!-- DRILL-THROUGH MODAL -->
   <div id="bi-drilldown-modal" class="bi-modal" role="dialog" aria-modal="true" aria-labelledby="bi-modal-title">
     <div class="bi-modal-card">
       <div class="bi-modal-head">

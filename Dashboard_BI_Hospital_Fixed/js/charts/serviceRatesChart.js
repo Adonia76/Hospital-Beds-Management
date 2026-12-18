@@ -60,7 +60,7 @@
 
     const bars = [];
     data.forEach((d) => {
-      bars.push({ ...d, metric: "fulfill", val: d.fulfill, color: "#0F766E" });
+      bars.push({ ...d, metric: "fulfill", val: d.fulfill, color: "#008272" });
       bars.push({ ...d, metric: "refusal", val: d.refusal, color: "#CBD5E1" });
     });
 
@@ -106,7 +106,7 @@
       .style("font-family", "IBM Plex Mono, monospace")
       .style("font-size", "10.5px")
       .style("font-weight", "600")
-      .style("fill", (d) => (d.metric === "fulfill" ? "#0F766E" : "#64748B"))
+      .style("fill", (d) => (d.metric === "fulfill" ? "#008272" : "#64748B"))
       .text((d) => `${fmtDec(d.val, 0)}%`);
 
     const tgt = KPI_TARGETS.fulfillmentRate.target;

@@ -13,7 +13,15 @@
     } = app;
 
     const containerSel = "#chart-service-share";
-    const rows = getFilteredData().serviceWeek;
+    const [wMin, wMax] = state.weekRange;
+    // Keep all 4 units visible so clicking a unit applies Power BI cross-highlighting (opacity 0.3)
+    const rows = (state.raw?.serviceWeek || []).filter((d) => {
+      if (state.quarter !== "ALL" && d.quarter !== state.quarter) return false;
+      if (state.month !== "ALL" && +d.month !== +state.month) return false;
+      if (state.event !== "ALL" && d.event !== state.event) return false;
+      if (+d.week < wMin || +d.week > wMax) return false;
+      return true;
+    });
     if (!rows.length) {
       d3.select("#title-service-share").text("Tidak ada data permintaan unit");
       showEmptyState(containerSel);
@@ -34,11 +42,11 @@
     ).sort((a, b) => b.req - a.req);
 
     const totalReq = d3.sum(bySvc, (d) => d.req);
-    const top = bySvc[0];
-    const topPct = totalReq ? (top.req / totalReq) * 100 : 0;
+    const focusItem = state.service !== "ALL" ? (bySvc.find((d) => d.service === state.service) || bySvc[0]) : bySvc[0];
+    const focusPct = totalReq ? (focusItem.req / totalReq) * 100 : 0;
 
     d3.select("#title-service-share").text(
-      `${top.label} Menyerap ${fmtDec(topPct, 1)}% dari ${fmtInt(totalReq)} Permintaan Pasien`
+      `${focusItem.label} Menyerap ${fmtDec(focusPct, 1)}% dari ${fmtInt(totalReq)} Permintaan Pasien`
     );
 
     const width = getBoxWidth(containerSel, 440);
@@ -64,9 +72,10 @@
       .attr("height", y.bandwidth())
       .attr("rx", 2)
       .attr("fill", (d, i) => {
-        if (state.service !== "ALL") return d.service === state.service ? "#0F4C81" : "#CBD5E1";
-        return i === 0 ? "#0F4C81" : "#CBD5E1";
+        if (state.service !== "ALL") return d.service === state.service ? "#0078D4" : "#CBD5E1";
+        return i === 0 ? "#0078D4" : "#CBD5E1";
       })
+      .style("opacity", (d) => (state.service === "ALL" || d.service === state.service ? 1 : 0.3))
       .on("mouseover", function (event, d) {
         bars.style("opacity", 0.3);
         d3.select(this).style("opacity", 1);
@@ -77,12 +86,12 @@
            <div class="tt-row"><span>Permintaan:</span><strong>${fmtInt(d.req)} (${fmtDec(pct, 1)}%)</strong></div>
            <div class="tt-row"><span>Ditolak:</span><strong>${fmtInt(d.ref)} pasien</strong></div>
            <div class="tt-row"><span>Kapasitas Bed:</span><strong>${fmtInt(d.beds)} slot</strong></div>
-           <div class="tt-note">Klik batang untuk filter unit ini</div>`
+           <div class="tt-note">Klik batang untuk cross-filter unit ini</div>`
         );
       })
       .on("mousemove", moveTooltip)
       .on("mouseout", () => {
-        bars.style("opacity", 1);
+        bars.style("opacity", (d) => (state.service === "ALL" || d.service === state.service ? 1 : 0.3));
         hideTooltip();
       })
       .on("click", (event, d) => {
@@ -99,8 +108,15 @@
       .attr("y", (d) => y(d.label) + y.bandwidth() / 2 + 4)
       .style("font-family", "IBM Plex Mono, monospace")
       .style("font-size", "11px")
-      .style("font-weight", (d, i) => (i === 0 ? "600" : "500"))
-      .style("fill", (d, i) => (i === 0 ? "#0F4C81" : "#52525B"))
+      .style("font-weight", (d, i) => {
+        if (state.service !== "ALL") return d.service === state.service ? "600" : "500";
+        return i === 0 ? "600" : "500";
+      })
+      .style("fill", (d, i) => {
+        if (state.service !== "ALL") return d.service === state.service ? "#0078D4" : "#605E5C";
+        return i === 0 ? "#0078D4" : "#605E5C";
+      })
+      .style("opacity", (d) => (state.service === "ALL" || d.service === state.service ? 1 : 0.45))
       .text((d) => {
         const pct = totalReq ? (d.req / totalReq) * 100 : 0;
         return `${fmtInt(d.req)} (${fmtDec(pct, 1)}%)`;

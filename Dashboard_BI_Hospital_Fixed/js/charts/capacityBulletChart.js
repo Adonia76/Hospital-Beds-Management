@@ -59,7 +59,7 @@
       .attr("width", innerW)
       .attr("height", y.bandwidth())
       .attr("rx", 2)
-      .attr("fill", "#F4F4F1");
+      .attr("fill", "#FAF9F8");
 
     const tgt = KPI_TARGETS.demandBedRatio.target;
     const bars = g
@@ -72,7 +72,7 @@
       .attr("width", (d) => x(d.ratio))
       .attr("height", y.bandwidth())
       .attr("rx", 2)
-      .attr("fill", (d) => (d.ratio > tgt ? "#C2410C" : "#CBD5E1"))
+      .attr("fill", (d) => (d.ratio > tgt ? "#D64550" : "#CBD5E1"))
       .on("mouseover", function (event, d) {
         bars.style("opacity", 0.3);
         d3.select(this).style("opacity", 1);
@@ -104,7 +104,7 @@
       .style("font-family", "IBM Plex Mono, monospace")
       .style("font-size", "11px")
       .style("font-weight", "600")
-      .style("fill", (d) => (d.ratio > tgt ? "#C2410C" : "#52525B"))
+      .style("fill", (d) => (d.ratio > tgt ? "#D64550" : "#52525B"))
       .text((d) => `${fmtDec(d.ratio, 2)}x`);
 
     g.append("line").attr("class", "threshold-line").attr("x1", x(tgt)).attr("x2", x(tgt)).attr("y1", -4).attr("y2", innerH);

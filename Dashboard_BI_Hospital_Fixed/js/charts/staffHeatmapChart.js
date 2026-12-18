@@ -85,7 +85,7 @@
     const colorScale = d3
       .scaleLinear()
       .domain([domainRange[0], (domainRange[0] + domainRange[1]) / 2, domainRange[1]])
-      .range(["#F4F4F1", "#93B4D4", "#0F4C81"])
+      .range(["#F3F2F1", "#71AFE5", "#0078D4"])
       .clamp(true);
 
     const cellG = g
@@ -152,7 +152,7 @@
     // Top mini legend scale
     const leg = svg.append("g").attr("transform", `translate(${width - 175}, 8)`);
     leg.append("text").attr("x", 0).attr("y", 9).style("font-size", "10px").style("fill", "#64748B").text(`${domainRange[0]}%`);
-    const gradColors = ["#F4F4F1", "#CBDCEB", "#93B4D4", "#4A7EB0", "#0F4C81"];
+    const gradColors = ["#F3F2F1", "#C7E0F4", "#71AFE5", "#106EBE", "#005A9E"];
     gradColors.forEach((col, idx) => {
       leg.append("rect").attr("x", 28 + idx * 18).attr("y", 1).attr("width", 18).attr("height", 9).attr("fill", col);
     });
