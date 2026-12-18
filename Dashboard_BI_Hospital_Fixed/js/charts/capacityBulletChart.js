@@ -1,5 +1,11 @@
 /* ==========================================================================
-   capacityBulletChart.js — Tab 1: Rasio Demand/Bed (Terracotta Risk vs Slate)
+   capacityBulletChart.js — Tab 1: Rasio Demand/Bed (Coral Risk vs Slate)
+   ==========================================================================
+   Fungsi file ini (Grafik 4 di Halaman 1):
+   - Menggambar Horizontal Ratio/Bullet Bar untuk membandingkan beban permintaan pasien
+     terhadap jumlah tempat tidur tersedia (Demand/Bed Ratio) di tiap unit.
+   - Garis vertikal putus-putus menandai ambang batas <= 1,83x; unit yang melebihi batas
+     (Emergency 5,23x) otomatis disorot merah (#D64550).
    ========================================================================== */
 (function (app) {
   "use strict";

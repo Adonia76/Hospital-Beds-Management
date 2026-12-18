@@ -1,6 +1,16 @@
 /* ==========================================================================
    state.js — Single State, Formatter, Minimalist Axis Helpers & Tooltip
    Acuan: desain.md (Anti-Slop D3.js Design System)
+   ==========================================================================
+   Fungsi utama file ini (Jantung logika seluruh dashboard):
+   1. KPI_TARGETS: Menyimpan nilai target 6 KPI (berbasis persentil P75/P25 historis).
+   2. PALETTE    : Palet warna terkontrol Power BI Corporate (menghindari warna pelangi).
+   3. state      : Objek tunggal penyimpan seluruh kondisi filter aktif (unit, bulan,
+                   kuartal, event, usia, peran, rentang minggu brush, mode 35 mgg).
+   4. Tooltip & Axis Helpers: Satu HTML tooltip mengambang + boundary check agar tidak
+                   keluar layar, serta fungsi penghapus garis domain & gridline tipis.
+   5. getFilteredData() & computeKPIs(): Menyaring data sesuai filter aktif lalu
+                   menghitung ulang 6 angka KPI secara real-time agar konsisten di 3 halaman.
    ========================================================================== */
 (function (global) {
   "use strict";
@@ -160,6 +170,7 @@
     );
   }
 
+  // Menyaring seluruh tabel fakta berdasarkan filter aktif di state (Single Source of Truth)
   function getFilteredData(ignoreWeekBrush = false) {
     const raw = state.raw;
     if (!raw) return { serviceWeek: [], staffWeekly: [], patientSummary: [] };
@@ -206,6 +217,7 @@
     return { serviceWeek, staffWeekly, patientSummary };
   }
 
+  // Menghitung ulang 6 KPI utama dari data hasil filter (harus cocok 100% dengan kpi_summary.csv)
   function computeKPIs(filtered) {
     const { serviceWeek, staffWeekly, patientSummary } = filtered;
     const req = d3.sum(serviceWeek, (d) => +d.patients_request);

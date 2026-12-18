@@ -1,4 +1,18 @@
 <!DOCTYPE html>
+<!--
+  =============================================================================
+  index.html — Kerangka Utama Dashboard BI Rumah Sakit X (Power BI Modern UI)
+  =============================================================================
+  Fungsi file ini:
+  1. Memuat stylesheet (styles.css) & pustaka D3.js v7 lokal (tanpa perlu internet).
+  2. Menyusun tata letak Power BI Service: Topbar navigasi 3 halaman, Left Slicer
+     Pane (filter global), strip 6 KPI card, dan 3 panel halaman visualisasi.
+  3. Memanggil modul data.js (cadangan offline file://), state.js (pusat filter &
+     rumus KPI), serta 10 file grafik di js/charts/*.js secara modular.
+  Catatan: HTML hanya mengatur kerangka halaman; seluruh grafik <svg> digambar
+  secara dinamis oleh D3.js di dalam elemen <div class="chart-box">.
+  =============================================================================
+-->
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
@@ -368,6 +382,11 @@
     </div>
   </div>
 
+  <!-- URUTAN PEMUATAN SKRIP PENTING:
+       1) data.js      -> Data tersemat agar dashboard jalan luring (file:// tanpa CORS)
+       2) state.js     -> Single Global State, formatter angka, axis minimalis, hitung KPI
+       3) Komponen UI  -> kpiCards.js, recommendations.js, 10 file js/charts/*.js, diagnosticTable.js
+       4) main.js      -> Pengendali utama: baca CSV/data.js, bind event tombol/slicer, renderAll() -->
   <script src="data.js"></script>
   <script src="js/state.js"></script>
   <script src="js/kpiCards.js"></script>

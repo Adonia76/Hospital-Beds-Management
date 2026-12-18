@@ -1,5 +1,12 @@
 /* ==========================================================================
    kpiCards.js — Power BI "New Card Visual" (Left Accent Bar + Reference Label)
+   ==========================================================================
+   Fungsi file ini:
+   - Menggambar 6 kartu KPI utama di bagian atas kanvas laporan.
+   - Menghitung selisih (gap) terhadap target KPI (hijau = tercapai, kuning = mendekati,
+     merah = perlu evaluasi/kritis).
+   - Menambahkan tooltip penjelasan singkat serta interaksi klik kartu untuk langsung
+     berpindah ke halaman (tab) analisis yang relevan.
    ========================================================================== */
 (function (app) {
   "use strict";

@@ -1,3 +1,12 @@
+/* ==========================================================================
+   styles.css — Pengatur Tampilan & Tata Letak Power BI Modern (Fluent UI)
+   ==========================================================================
+   Fungsi file ini:
+   - Mendefinisikan palet warna korporat Power BI (--pbi-blue, --pbi-teal, --pbi-coral).
+   - Mengatur grid layout responsif (Left Slicer Pane + Main Report Canvas 1920x1080).
+   - Mengatur gaya Power BI "New Card Visual" pada 6 kartu KPI, segmented buttons,
+     floating tooltip HTML solid, modal drill-down, serta tabel diagnostik.
+   ========================================================================== */
 :root {
   /* Microsoft Power BI / Fluent Modern Canvas Tokens */
   --pbi-canvas: #f3f2f1;

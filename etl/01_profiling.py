@@ -1,5 +1,12 @@
 """
 DATA UNDERSTANDING: profiling data mentah Hospital Beds Management.
+
+Catatan alur untuk presentasi (Tahap 1 ETL):
+- Membaca 4 file mentah dari data/raw/ (patients, services_weekly, staff, staff_schedule).
+- Memeriksa jumlah baris/kolom, missing value, duplikasi kunci (grain), serta aturan bisnis
+  (misal: patients_request == patients_admitted + patients_refused).
+- Menemukan 2 temuan kualitas data utama: (1) 17 minggu kelipatan 3 kehadiran staf 0%,
+  dan (2) ID staf pada staff.csv (110 baris) tidak cocok dengan staff_schedule.csv (126 staf).
 """
 import os
 import numpy as np

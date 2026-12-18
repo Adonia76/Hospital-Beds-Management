@@ -1,6 +1,11 @@
 /* ==========================================================================
    monthlyGapChart.js — Tab 2: Kapasitas Tempat Tidur vs Pasien Ditolak Bulanan
-   Aturan Desain: #CBD5E1 pembanding Bed, #2563EB fokus Pasien Ditolak
+   Aturan Desain: #CBD5E1 pembanding Bed, #D64550 fokus Pasien Ditolak
+   ==========================================================================
+   Fungsi file ini (Grafik 1 di Halaman 2):
+   - Menggambar Grouped Bar bulanan (Jan-Des) untuk membandingkan total slot tempat tidur
+     tersedia vs jumlah pasien ditolak dan mengisolasi bulan krisis (puncak Jan: 1.495).
+   - Klik batang bulan langsung menyaring seluruh halaman ke bulan kalender tersebut.
    ========================================================================== */
 (function (app) {
   "use strict";

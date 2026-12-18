@@ -1,5 +1,14 @@
 /* ==========================================================================
    main.js — Bootstrap Data, ResizeObserver, Filter Binding & Render Loop
+   ==========================================================================
+   Fungsi file ini (Pengendali utama aplikasi dashboard):
+   1. bootstrap(): Memuat data awal dari data.js (luring/file://) lalu memperbarui
+      dengan CSV langsung dari folder data/ jika dibuka melalui server HTTP (dual-mode).
+   2. bindControls(): Menghubungkan semua tombol tab halaman, Tile Slicer unit layanan,
+      dropdown filter, sakelar 35 minggu tercatat, tombol Reset/Clear all, pencarian tabel,
+      dan ResizeObserver agar chart D3 otomatis menyesuaikan ukuran layar presentasi.
+   3. renderAll(): Dipanggil setiap ada perubahan filter; menghitung ulang KPI, memperbarui
+      filter chips, rekomendasi, serta merender ulang grafik pada halaman yang sedang aktif.
    ========================================================================== */
 (function (app) {
   "use strict";

@@ -1,5 +1,11 @@
 """
 DATA MODELING: bentuk star schema (fact constellation) dan ekspor ke data/processed/.
+
+Catatan alur untuk presentasi (Tahap 3 ETL):
+- Membentuk 4 tabel dimensi (dim_service, dim_event, dim_staff 126 unik, dim_date 52 minggu)
+  serta 3 tabel fakta (fact_patient_stay, fact_service_week, fact_staff_attendance).
+- Mengekspor hasil bersih ke data/processed/ beserta kpi_summary.csv (angka acuan uji akurasi),
+  dq_attendance_week.csv, dan dq_integration.csv sebagai sumber audit di dashboard.
 """
 import os
 import pandas as pd

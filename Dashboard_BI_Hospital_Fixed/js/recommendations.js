@@ -1,5 +1,11 @@
 /* ==========================================================================
    recommendations.js — Ringkasan Situasi & Rekomendasi Alami (Tanpa Kartu AI)
+   ==========================================================================
+   Fungsi file ini:
+   - Mengisi kotak "Rekomendasi Prioritas" di kanan atas kanvas secara dinamis.
+   - Mencari unit layanan dengan penolakan pasien tertinggi pada cakupan filter aktif,
+     lalu menampilkan saran tindakan manajerial (misalnya relokasi bed fleksibel atau
+     penyiagaan kapasitas saat gelombang puncak).
    ========================================================================== */
 (function (app) {
   "use strict";

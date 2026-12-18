@@ -1,5 +1,10 @@
 /* ==========================================================================
-   serviceRatesChart.js — Tab 1: Pemenuhan (#0F766E) vs Penolakan (#CBD5E1)
+   serviceRatesChart.js — Tab 1: Pemenuhan (#008272) vs Penolakan (#CBD5E1)
+   ==========================================================================
+   Fungsi file ini (Grafik 3 di Halaman 1):
+   - Menggambar Grouped Bar Chart yang membandingkan persentase pasien diterima vs ditolak
+     pada tiap unit layanan terhadap garis horizontal target minimal pemenuhan (51,28%).
+   - Mendukung hover tooltip rincian jumlah pasien dan klik batang untuk cross-filter unit.
    ========================================================================== */
 (function (app) {
   "use strict";

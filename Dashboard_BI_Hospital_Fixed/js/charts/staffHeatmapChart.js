@@ -1,6 +1,12 @@
 /* ==========================================================================
    staffHeatmapChart.js — Tab 3: Heatmap Kehadiran Staf (Unit x Peran x Bulan)
    Perbaikan UX: margin kiri lebar (anti-terpotong), skala biru lembut, responsif thd mode 35/52 mgg
+   ==========================================================================
+   Fungsi file ini (Grafik 1 di Halaman 3):
+   - Menggambar matriks 12 baris (Unit x Peran) x 12 kolom (Jan-Des) = 144 sel kehadiran staf.
+   - Dilengkapi filter peran (Semua, Doctor, Nurse, Nursing Asst.) dan otomatis menyesuaikan
+     skala warna saat sakelar "Hanya 35 minggu tercatat" aktif di slicer kiri.
+   - Klik salah satu sel langsung memfilter dashboard ke unit dan bulan tersebut.
    ========================================================================== */
 (function (app) {
   "use strict";

@@ -1,5 +1,13 @@
 /* ==========================================================================
    diagnosticTable.js — Tab 3: Panel Kualitas Data, Tabel Diagnostik & Modal Drill-Down
+   ==========================================================================
+   Fungsi file ini (khusus Halaman 3 - Detail & Diagnostik):
+   1. renderDataQualityPanel(): Menampilkan tabel hasil audit integrasi antar-tabel
+      (dq_integration.csv) serta penjelasan anomali 17 minggu kehadiran staf bernilai 0%.
+   2. openWeekServiceDrilldown(): Membuka jendela pop-up (Modal Drill-Down) ketika salah
+      satu baris tabel diklik untuk melihat rincian SDM per peran & sampel usia pasien.
+   3. renderDiagnosticTable(): Merender tabel mingguan yang bisa dicari (search), diurutkan
+      (sort per kolom), dibatasi jumlah barisnya (Top 15 / Top 50 / Semua), dan diberi badge aksi.
    ========================================================================== */
 (function (app) {
   "use strict";

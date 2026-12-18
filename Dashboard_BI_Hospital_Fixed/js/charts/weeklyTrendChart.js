@@ -1,5 +1,12 @@
 /* ==========================================================================
    weeklyTrendChart.js — Tab 1: Tren Mingguan + Direct Labels & Anotasi D3
+   ==========================================================================
+   Fungsi file ini (Grafik 1 di Halaman 1):
+   - Menggambar Multi-Series Line Chart sepanjang 52 minggu (dapat berganti 4 mode:
+     Volume, Rasio %, Kepuasan & Moral, Demand/Bed) dengan label langsung di ujung garis.
+   - Menampilkan garis penanda event (Flu/Strike/Donation) dan anotasi titik puncak (W5).
+   - Menyediakan D3 BrushX (seret area grafik untuk memilih rentang minggu W1-W52) serta
+     crosshair tooltip saat kursor digeser sepanjang sumbu waktu.
    ========================================================================== */
 (function (app) {
   "use strict";

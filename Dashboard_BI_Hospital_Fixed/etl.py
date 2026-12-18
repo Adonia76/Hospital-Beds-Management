@@ -1,6 +1,13 @@
 """
 ETL Sync & Bundle Script — Dashboard BI Rumah Sakit X (Kelompok 3)
 Menyinkronkan data bersih dari ../data/processed/ ke folder data/ dan data.js (anti-CORS).
+
+Penjelasan fungsi:
+- Membaca CSV hasil ETL final dari ../data/processed/ (output 03_star_schema_export.py).
+- Menyalin tabel dimensi & audit kualitas data ke Dashboard_BI_Hospital_Fixed/data/.
+- Mengagregasi data kehadiran staf (6.552 -> 624 baris) & ringkasan pasien agar ringan di browser.
+- Membentuk data.js (window.EMBEDDED_BI_DATA) supaya index.html bisa dibuka offline lewat file://
+  tanpa terblokir kebijakan CORS browser.
 """
 import json
 import os

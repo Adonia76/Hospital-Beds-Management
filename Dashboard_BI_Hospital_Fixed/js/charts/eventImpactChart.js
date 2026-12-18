@@ -1,5 +1,10 @@
 /* ==========================================================================
    eventImpactChart.js — Tab 3: Dampak Kejadian Operasional pada Moral Staf
+   ==========================================================================
+   Fungsi file ini (Grafik 2 di Halaman 3):
+   - Menggambar Horizontal Lollipop Chart untuk membandingkan rata-rata Staff Morale pada
+     4 kondisi operasional (Donasi, Normal, Wabah Flu, Mogok Kerja) vs target 74,06.
+   - Klik titik kejadian langsung memfilter seluruh halaman berdasarkan event tersebut.
    ========================================================================== */
 (function (app) {
   "use strict";

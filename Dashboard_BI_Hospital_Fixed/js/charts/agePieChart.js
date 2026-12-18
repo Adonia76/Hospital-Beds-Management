@@ -1,5 +1,11 @@
 /* ==========================================================================
    agePieChart.js — Tab 2: Komposisi Pasien Rawat Inap per Kelompok Usia
+   ==========================================================================
+   Fungsi file ini (Grafik 2 di Halaman 2):
+   - Menggambar Donut Chart khusus untuk 4 kategori kelompok usia (0-17, 18-39, 40-59, 60+)
+     dari sampel 1.000 pasien di tabel fact_patient_stay.
+   - Angka total sampel ditampilkan di tengah donut; klik segmen atau legenda untuk
+     memfilter seluruh dashboard berdasarkan kelompok usia tersebut.
    ========================================================================== */
 (function (app) {
   "use strict";

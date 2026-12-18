@@ -1,5 +1,10 @@
 /* ==========================================================================
    patientAgeChart.js — Tab 2: Kepuasan Pasien & LOS per Unit x Kelompok Usia
+   ==========================================================================
+   Fungsi file ini (Grafik 3 di Halaman 2):
+   - Menggambar Grouped Bar Chart dua dimensi (Unit Layanan x 4 Kelompok Usia).
+   - Dilengkapi tombol switcher untuk beralih antara metrik "Skor Kepuasan" (dibandingkan
+     garis target 80,37) dan "Lama Rawat (LOS)" dalam satuan hari.
    ========================================================================== */
 (function (app) {
   "use strict";

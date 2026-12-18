@@ -1,6 +1,12 @@
 /* ==========================================================================
    quadrantScatterChart.js — Tab 2: Kuadran Demand/Bed vs Kepuasan (Anti-Overlap)
    Perbaikan UX: hanya memberi label pada titik outlier/fokus agar nol tumpang tindih
+   ==========================================================================
+   Fungsi file ini (Grafik 4 di Halaman 2):
+   - Menggambar Scatter Plot korelasi antara Beban Kapasitas (sumbu X) vs Kepuasan Pasien
+     (sumbu Y) untuk setiap kombinasi Unit x Kuartal (16 segmen).
+   - Area kanan-bawah diberi latar merah muda lembut (Zona Kritis: Demand/Bed > 1,83x dan
+     Kepuasan < 80,37); klik titik langsung memfilter unit dan kuartal sekaligus.
    ========================================================================== */
 (function (app) {
   "use strict";

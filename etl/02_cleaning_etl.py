@@ -1,5 +1,11 @@
 """
 DATA PREPARATION: pembersihan, transformasi, dan feature engineering.
+
+Catatan alur untuk presentasi (Tahap 2 ETL):
+- Menghapus kolom patients.name demi privasi (tidak memakai data pribadi).
+- Membersihkan spasi teks (strip) dan menyeragamkan format tanggal (arrival_date, departure_date).
+- Membuat kolom turunan (feature engineering): length_of_stay, age_group (0-17, 18-39, 40-59, 60+),
+  week, refusal_rate, dan demand_capacity_ratio, lalu menyimpannya ke folder staging.
 """
 import os
 import pandas as pd

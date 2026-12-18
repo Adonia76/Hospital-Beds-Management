@@ -1,6 +1,12 @@
 /* ==========================================================================
    serviceShareChart.js — Tab 1: Ranked Horizontal Bar Pangsa Permintaan Unit
    Menggantikan Donut generik agar perbandingan akurat (FT Visual Vocabulary)
+   ==========================================================================
+   Fungsi file ini (Grafik 2 di Halaman 1):
+   - Mengurutkan pangsa permintaan pasien dari unit terbesar (Emergency 45,9%) ke terkecil.
+   - Menerapkan Power BI Cross-Highlighting: saat satu unit diklik, keempat unit tetap
+     tampil tetapi unit yang tidak dipilih diredupkan (opacity 0.3) sementara KPI & grafik
+     lain ikut terfilter ke unit tersebut.
    ========================================================================== */
 (function (app) {
   "use strict";
